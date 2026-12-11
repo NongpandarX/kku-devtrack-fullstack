@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>KKU DevTrack — Sprint &amp; Internship Readiness Board</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="brand">
+        <span class="badge">KKU CS</span>
+        <h1>DevTrack</h1>
+      </div>
+      <div id="userControls" class="user-controls hidden">
+        <span id="userBadge"></span>
+        <button id="logoutBtn" class="btn btn-outline">Logout</button>
+      </div>
+    </header>
+
+    <main class="container">
+      <section id="authSection" class="card auth-card">
+        <h2 id="authTitle">Sign in to DevTrack</h2>
+        <p class="muted">Track Software Engineering sprints, story points, and internship milestones.</p>
+        <form id="authForm">
+          <div id="nameGroup" class="field hidden">
+            <label for="fullName">Full Name</label>
+            <input id="fullName" type="text" placeholder="Thananchai Pantharach" />
+          </div>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" type="email" required placeholder="thananchai.p@kkumail.com" />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" type="password" required placeholder="••••••••" />
+          </div>
+          <p id="authError" class="error hidden"></p>
+          <button type="submit" class="btn btn-primary" id="authSubmitBtn">Sign In</button>
+        </form>
+        <button id="toggleAuthBtn" class="btn-link">Need an account? Register</button>
+      </section>
+
+      <section id="dashboardSection" class="hidden">
+        <div class="stats-grid" id="statsGrid">
+          <div class="stat-card"><span>Projects</span><strong id="statProjects">0</strong></div>
+          <div class="stat-card"><span>Total Tasks</span><strong id="statTasks">0</strong></div>
+          <div class="stat-card"><span>Story Points</span><strong id="statPoints">0 / 0</strong></div>
+          <div class="stat-card"><span>Completion</span><strong id="statCompletion">0%</strong></div>
+        </div>
+
+        <div class="toolbar card">
+          <div class="toolbar-group">
+            <label for="projectSelect">Active Project</label>
+            <select id="projectSelect"></select>
+          </div>
+          <form id="newProjectForm" class="inline-form">
+            <input id="newProjectName" type="text" placeholder="New project name..." required />
+            <input id="newProjectCourse" type="text" placeholder="Course (e.g. CP353004)" value="CP353004" />
+            <button type="submit" class="btn btn-primary">+ Project</button>
+          </form>
+        </div>
+
+        <form id="newTaskForm" class="card inline-form">
+          <input id="taskTitle" type="text" placeholder="Add sprint task title..." required />
+          <select id="taskPriority">
+            <option value="low">Low</option>
+            <option value="medium" selected>Medium</option>
+            <option value="high">High</option>
+            <option value="critical">Critical</option>
+          </select>
+          <input id="taskPoints" type="number" min="1" max="21" value="3" title="Story Points" />
+          <button type="submit" class="btn btn-primary">+ Add Task</button>
+        </form>
+
+        <div class="kanban-grid">
+          <div class="column" data-status="todo">
+            <h3>To Do</h3>
+            <div class="task-list" id="col-todo"></div>
+          </div>
+          <div class="column" data-status="in_progress">
+            <h3>In Progress</h3>
+            <div class="task-list" id="col-in_progress"></div>
+          </div>
+          <div class="column" data-status="review">
+            <h3>Review / QA</h3>
+            <div class="task-list" id="col-review"></div>
+          </div>
+          <div class="column" data-status="done">
+            <h3>Done</h3>
+            <div class="task-list" id="col-done"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
