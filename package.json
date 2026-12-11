@@ -1,0 +1,25 @@
+{
+  "name": "kku-devtrack-fullstack",
+  "version": "1.0.0",
+  "description": "Full-stack Sprint, Task & Internship Readiness Tracker built with Clean Architecture, Node.js, SQLite, REST API, Kanban UI, and automated SQA tests.",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "seed": "node src/seed.js",
+    "test": "node --test tests/*.test.js"
+  },
+  "keywords": [
+    "software-engineering",
+    "fullstack",
+    "rest-api",
+    "sqlite",
+    "kanban",
+    "sqa",
+    "clean-architecture"
+  ],
+  "author": "Thananchai Pantharach <Thananchai.p@kkumail.com>",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

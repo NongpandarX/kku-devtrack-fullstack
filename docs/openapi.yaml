@@ -1,0 +1,65 @@
+openapi: 3.0.3
+info:
+  title: KKU DevTrack API
+  version: 1.0.0
+  description: REST API for Sprint, Task & Internship Readiness Management
+servers:
+  - url: http://localhost:3000
+paths:
+  /api/health:
+    get:
+      summary: Service health check
+      responses:
+        '200':
+          description: Healthy status
+  /api/auth/register:
+    post:
+      summary: Register a new student account
+      responses:
+        '201':
+          description: Created user and JWT token
+  /api/auth/login:
+    post:
+      summary: Authenticate with email and password
+      responses:
+        '200':
+          description: Authenticated user and JWT token
+  /api/projects:
+    get:
+      summary: List projects with task & story point aggregates
+      responses:
+        '200':
+          description: Project list
+    post:
+      summary: Create a new project board
+      responses:
+        '201':
+          description: Created project
+  /api/projects/{id}/tasks:
+    get:
+      summary: List tasks with optional status, priority, and search query filters
+      responses:
+        '200':
+          description: Task list
+    post:
+      summary: Create a task in a project
+      responses:
+        '201':
+          description: Created task
+  /api/tasks/{id}:
+    patch:
+      summary: Update task status, priority, title, or story points
+      responses:
+        '200':
+          description: Updated task
+    delete:
+      summary: Delete a task
+      responses:
+        '200':
+          description: Deletion confirmation
+  /api/analytics/summary:
+    get:
+      summary: Aggregate story point completion rate, status breakdown, and priority metrics
+      responses:
+        '200':
+          description: Analytics summary
