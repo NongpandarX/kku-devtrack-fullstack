@@ -129,6 +129,14 @@ describe('KKU DevTrack REST API Integration Suite', () => {
     assert.equal(analytics.body.total_tasks, 1);
     assert.equal(analytics.body.completed_points, 5);
     assert.equal(analytics.body.completion_rate_pct, 100);
+
+    const filteredMatch = await req(`/api/projects/${projectId}/tasks?priority=high&q=workflow`, { headers: auth });
+    assert.equal(filteredMatch.status, 200);
+    assert.equal(filteredMatch.body.tasks.length, 1);
+
+    const filteredEmpty = await req(`/api/projects/${projectId}/tasks?priority=low`, { headers: auth });
+    assert.equal(filteredEmpty.status, 200);
+    assert.equal(filteredEmpty.body.tasks.length, 0);
   });
 
   test('Enforces ownership authorization (RBAC isolation between users)', async () => {
