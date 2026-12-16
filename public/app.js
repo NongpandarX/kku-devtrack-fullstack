@@ -66,7 +66,13 @@ async function loadDashboard() {
 
 async function loadTasks() {
   if (!state.activeProjectId) return;
-  const { tasks } = await api(`/api/projects/${state.activeProjectId}/tasks`);
+  const params = new URLSearchParams();
+  const q = el('filterQuery')?.value?.trim();
+  const priority = el('filterPriority')?.value;
+  if (q) params.set('q', q);
+  if (priority) params.set('priority', priority);
+  const qs = params.toString() ? `?${params.toString()}` : '';
+  const { tasks } = await api(`/api/projects/${state.activeProjectId}/tasks${qs}`);
   STATUS_FLOW.forEach((s) => (el(`col-${s}`).innerHTML = ''));
 
   for (const task of tasks) {
@@ -128,6 +134,14 @@ el('logoutBtn').addEventListener('click', () => {
 el('projectSelect').addEventListener('change', async (e) => {
   state.activeProjectId = Number(e.target.value);
   await loadTasks();
+});
+
+el('filterQuery')?.addEventListener('input', () => loadTasks());
+el('filterPriority')?.addEventListener('change', () => loadTasks());
+el('clearFiltersBtn')?.addEventListener('click', () => {
+  el('filterQuery').value = '';
+  el('filterPriority').value = '';
+  loadTasks();
 });
 
 el('newProjectForm').addEventListener('submit', async (e) => {

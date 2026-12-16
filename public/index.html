@@ -73,6 +73,18 @@
           <button type="submit" class="btn btn-primary">+ Add Task</button>
         </form>
 
+        <div class="card inline-form" aria-label="Filter tasks">
+          <input id="filterQuery" type="text" placeholder="Search tasks by title or description..." />
+          <select id="filterPriority">
+            <option value="">All Priorities</option>
+            <option value="critical">Critical</option>
+            <option value="high">High</option>
+            <option value="medium">Medium</option>
+            <option value="low">Low</option>
+          </select>
+          <button id="clearFiltersBtn" type="button" class="btn btn-outline">Reset</button>
+        </div>
+
         <div class="kanban-grid">
           <div class="column" data-status="todo">
             <h3>To Do</h3>
